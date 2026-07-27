@@ -16,7 +16,7 @@ function fileExists(path) {
 
 test("declares Cursor plugin entrypoints", () => {
   expect(readJson("../.cursor-plugin/plugin.json")).toMatchObject({
-    version: "0.4.1",
+    version: "0.5.0",
     skills: "./skills/",
     rules: "./rules/",
   });
