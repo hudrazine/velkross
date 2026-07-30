@@ -1,4 +1,4 @@
 interface:
   display_name: "Design Deep Modules"
   short_description: "Apply the Deep Modules lens to software boundaries"
-  default_prompt: "Use $design-deep-modules to improve the boundary decisions in this task."
+  default_prompt: "Improve the boundary decisions in this task using"
