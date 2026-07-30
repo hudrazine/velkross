@@ -1,15 +1,15 @@
 ---
 name: design-deep-modules
-description: Design, review, reshape, or incrementally migrate module, service, package, API, slice, port, or adapter boundaries using the Deep Modules lens. Use when deciding what callers should know, which design decisions a boundary should hide, whether a boundary should be preserved, deepened, merged, split, or delayed, how dependencies should point, or how to enforce and test a stable public contract. Avoid for deployment-topology decisions alone, general code review, pure simplification with no boundary concern, tiny local fixes, visual-only work, or documentation that does not define architecture or public contracts.
+description: Apply the Deep Modules lens to software boundary decisions so callers rely on small, stable contracts while cohesive modules hide meaningful knowledge. Use when a task materially affects what callers must know, which decisions a module owns, dependency direction, public contracts, boundary enforcement, or whether a boundary should be preserved, deepened, merged, split, or delayed. Apply alongside planning, implementation, review, refactoring, or migration guidance when boundary quality is relevant, and as the primary Skill for explicit boundary design or assessment. Avoid for deployment topology alone, general review or local changes with no boundary concern, pure simplification with no boundary concern, visual-only work, or documentation that does not define architecture or public contracts.
 ---
 
 # Design Deep Modules
 
 ## Objective
 
-Design or reshape a cohesive boundary so callers rely on a small, stable contract while the module owns meaningful functionality, policy, coordination, validation, dependency handling, and change-prone decisions.
+Improve a cohesive boundary so callers rely on a small, stable contract while the module owns meaningful functionality, policy, coordination, validation, dependency handling, and change-prone decisions.
 
-Treat review as input to a boundary decision, not as a search for more abstractions. Recommend the smallest durable change supported by evidence.
+Apply the lens within the primary task rather than redefining it. Treat review as input to a boundary decision, not as a search for more abstractions. Recommend the smallest durable change supported by evidence.
 
 ## Depth Standard
 
@@ -30,17 +30,13 @@ Do not confuse a deep module with a deployment topology. Apply the lens within a
 
 Generalize only when current callers, repeated use, or a demonstrated change axis supports it. Prefer a focused boundary over a speculative universal interface.
 
-## Task Modes
+## Apply The Boundary Lens
 
-Choose the mode that matches the requested outcome, then use the shared workflow.
+Use these decisions inside the workflow of the primary task. When the requested outcome is a boundary design or assessment, let the lens guide the full analysis. Otherwise, inspect and surface only the boundary concerns that materially affect the requested result.
 
-- **Design:** define a new boundary or a target design.
-- **Review:** assess an existing boundary, code change, or proposal and identify supported boundary changes.
-- **Migrate:** move existing callers and dependencies toward a target boundary without requiring a broad rewrite.
+Do not turn every touched file, type, or dependency into a broader architecture review.
 
-## Shared Workflow
-
-### 1. Inspect The Evidence
+### 1. Inspect Boundary Evidence
 
 Identify the candidate boundary, its callers, supported workflows, public entry points, and compatibility surfaces. Inspect repository documentation, exports, call sites, dependency direction, tests, and change history when they can answer the design question.
 
@@ -95,30 +91,28 @@ Use the strongest practical mechanism already supported by the language, build, 
 
 Prefer machine-enforced restrictions when the repository can support them. Do not propose a new dependency or governance layer when an existing mechanism can express the contract.
 
-### 6. Verify The Result
+### 6. Verify The Boundary Effect
 
-Match verification to the boundary contract:
+Select only the evidence needed to show that the affected boundary contract holds. Leave test construction and the overall verification workflow to the guidance that owns the primary task.
 
-- test hidden rules and state transitions through focused behavioral checks
-- test adapters at the external boundary they translate
-- test shared public contracts across independently changing consumers and providers
-- check forbidden dependencies, private imports, cycles, and exported surfaces when they are part of the design
+- verify hidden rules and state transitions through the public contract
+- verify adapters at the external boundary they translate
+- verify shared public contracts across independently changing consumers and providers
+- check forbidden dependencies, private imports, cycles, and exported surfaces when they define the boundary
 - compare representative callers before and after; confirm they know less and perform less choreography
-- confirm internal changes along the intended change axis can preserve the public contract
+- confirm that internal changes along the intended change axis can preserve the public contract
 
 Avoid over-mocking internal collaboration. Fake or mock unstable external effects only when needed to verify policy separately from infrastructure.
 
-## Incremental Migration
+## Boundary-Specific Migration
 
-For Migration mode:
+When the primary task migrates a boundary:
 
-1. Visualize current callers, dependency violations, and high-cost change paths.
-2. Define the target public entry point and compatibility expectations.
-3. Prevent new violations when practical without requiring the existing baseline to be clean first.
-4. Introduce the target path and move callers in small, behavior-preserving slices.
-5. Keep temporary adapters, abstractions, or toggles explicit, owned, and removable.
-6. Remove direct internal access, obsolete entry points, temporary machinery, and dead implementations after migration.
-7. Strengthen enforcement only as the migrated boundary becomes authoritative.
+1. Define the target public entry point and compatibility expectations.
+2. Prevent new violations when practical without requiring the existing baseline to be clean first.
+3. Move callers in small, behavior-preserving slices.
+4. Keep temporary adapters, abstractions, or toggles explicit, owned, and removable.
+5. Remove direct internal access, obsolete entry points, and temporary machinery before making the migrated boundary authoritative.
 
 Do not propose a big-bang rewrite when a compatible incremental path can establish the same boundary. Do not leave migration scaffolding as an accidental permanent API.
 
@@ -135,28 +129,16 @@ Ask a targeted question before selecting or implementing a boundary change only 
 
 Report an investigation as a follow-up instead of a finding when evidence does not prove the problem. Preserve existing observable behavior unless the requested outcome explicitly changes the contract.
 
-## Output Contract
+## Keep The Responsibility Bounded
 
-Adapt the response to the task and omit empty sections. Include:
+Own decisions about caller knowledge, hidden decisions, cohesion, public surfaces, dependency direction, contract stability, and boundary enforcement.
 
-```text
-Verdict: <one-sentence boundary decision>
+Do not own the overall change scope, implementation sequence, review format, migration program, or testing cycle. Apply the relevant task or domain guidance separately without requiring another Skill or coupling to one by name.
 
-Evidence:
-- <specific caller, contract, dependency, or change-axis evidence>
+## Composition And Reporting
 
-Boundary:
-- Move: <preserve|deepen|merge|split|delay>
-- Callers:
-- Interface contract:
-- Hidden decisions:
-- Dependency direction:
-- Enforcement:
+Follow the workflow and output format of the primary task.
 
-Migration: <only when needed>
-Verification: <observable checks>
-Risks or unknowns: <material caveat and mitigation or needed evidence>
-Next action: <smallest useful next step>
-```
+Keep routine boundary analysis implicit. When a boundary decision materially affects the result, make the chosen move, caller impact, supporting evidence, contract or compatibility consequences, and relevant verification or uncertainty visible.
 
-For code review, attach each finding to a concrete location and explain the caller impact. For a short response, preserve the verdict, strongest evidence, material caveat, and next action; remove repetition and optional background first.
+Do not require dedicated headings, classifications, or a separate architecture report unless the user requested boundary design or assessment as the primary outcome. Even then, adapt the response to the user's requested form and omit irrelevant detail.
