@@ -106,7 +106,7 @@ Install Velkross as a plugin for your agent harness, then start a new session or
 Add the Velkross marketplace, then install Velkross from the Codex plugin browser.
 
 ```bash
-codex plugin marketplace add hudrazine/velkross --ref v0.5.0
+codex plugin marketplace add hudrazine/velkross --ref v0.6.0
 codex
 ```
 
@@ -119,7 +119,7 @@ Velkross includes Codex hooks. If Codex warns that hooks need review, open the h
 Add the Velkross marketplace, install the plugin, then reload plugins in the active Claude Code session.
 
 ```bash
-claude plugin marketplace add hudrazine/velkross@v0.5.0
+claude plugin marketplace add hudrazine/velkross@v0.6.0
 claude plugin install velkross@velkross
 ```
 
@@ -137,14 +137,14 @@ macOS/Linux:
 
 ```bash
 mkdir -p ~/.cursor/plugins/local
-git clone --branch v0.5.0 https://github.com/hudrazine/velkross.git ~/.cursor/plugins/local/velkross
+git clone --branch v0.6.0 https://github.com/hudrazine/velkross.git ~/.cursor/plugins/local/velkross
 ```
 
 Windows PowerShell:
 
 ```powershell
 New-Item -ItemType Directory -Force "$env:USERPROFILE\.cursor\plugins\local"
-git clone --branch v0.5.0 https://github.com/hudrazine/velkross.git "$env:USERPROFILE\.cursor\plugins\local\velkross"
+git clone --branch v0.6.0 https://github.com/hudrazine/velkross.git "$env:USERPROFILE\.cursor\plugins\local\velkross"
 ```
 
 Restart Cursor or run **Developer: Reload Window** so the bundled rules and skills are loaded.
