@@ -1,0 +1,4 @@
+interface:
+  display_name: "Right-Size Engineering"
+  short_description: "Calibrate engineering decisions across perspectives"
+  default_prompt: "Calibrate this engineering decision across macro, meso, and micro perspectives using"

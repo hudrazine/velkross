@@ -1,4 +1,0 @@
-interface:
-  display_name: "Right-Size Change"
-  short_description: "Calibrate software change scope and completeness"
-  default_prompt: "Calibrate this software change so it is complete without unnecessary expansion using"

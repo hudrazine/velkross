@@ -63,7 +63,7 @@ Use this when shared understanding should be established before acting.
 
 Use this when behavior needs to be changed with practical verification.
 
-- `right-size-change`: Calibrate uncertain software change scope so the result is complete without becoming unnecessarily broad.
+- `right-size-engineering`: Calibrate engineering decisions across macro, meso, and micro perspectives so they are complete without unsupported commitments.
 - `tdd`: Drive behavior changes with a practical List -> Red -> Green -> Refactor loop.
 
 ### Design and review
